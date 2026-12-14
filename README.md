@@ -16,6 +16,8 @@ and ask it to guide you. See [AI_PROMPT.md](AI_PROMPT.md).
 > owners. You are responsible for your own account; read the
 > [cost safety](#cost-safety) section.
 
+> **Availability and cost:** this tool automates retries; it does not reserve capacity or guarantee a server or a time to success. Availability depends on Oracle and your account's home region. If capacity remains unavailable after the configured rounds, wait and retry later without switching to paid resources. Verify Always Free eligibility and limits in the Console before provisioning. The safeguards reduce billing risk but do not replace this verification. The public version has been validated with simulated tests; a live provisioning run has not yet been validated.
+
 ## What you get
 
 | Item | Value |
