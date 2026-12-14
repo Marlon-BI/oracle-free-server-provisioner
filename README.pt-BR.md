@@ -15,6 +15,8 @@ sua IA (Claude Code, ChatGPT, Copilot, Gemini…) e peça para ela conduzir. Vej
 > Projeto independente, sem vínculo com a Oracle. Você é responsável pela sua
 > conta; leia a seção [segurança de custos](#seguranca-de-custos).
 
+> **Disponibilidade e custo:** esta ferramenta automatiza tentativas; não reserva capacidade e não garante a criação de um servidor, nem um prazo de sucesso. A disponibilidade depende da Oracle e da região principal da conta. Se a capacidade continuar indisponível após as rodadas configuradas, aguarde e tente novamente mais tarde, sem migrar para recursos pagos. Confirme os limites e a elegibilidade Always Free no Console antes de provisionar. As proteções reduzem o risco de cobranças, mas não substituem essa conferência. A versão pública foi validada com testes simulados; o primeiro provisionamento real ainda não foi validado.
+
 ## O que você recebe
 
 | Item | Valor |
