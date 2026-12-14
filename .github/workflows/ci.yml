@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $t = $null; $e = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$t, [ref]$e)
+            if ($e.Count) { $bad++; Write-Host "$($_.FullName): $($e[0].Message)" }
+          }
+          exit $bad
+      - name: Tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\tests\run-tests.ps1
+      - name: Tests (PowerShell 7)
+        shell: pwsh
+        run: .\tests\run-tests.ps1
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform fmt / validate / test (offline, mock provider)
+        working-directory: terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false
+          terraform validate
+          terraform test
+      - name: Tests (PowerShell 7 on Linux)
+        shell: pwsh
+        run: ./tests/run-tests.ps1

@@ -1,0 +1,58 @@
+# ---- Real configuration and local state: NEVER commit ----------------------
+# Real values (tenancy/compartment OCIDs, your IP, key path).
+terraform/terraform.tfvars
+terraform/terraform.tfvars.json
+terraform/*.auto.tfvars
+terraform/*.auto.tfvars.json
+*.tfvars
+*.tfvars.json
+!terraform/terraform.tfvars.example.json
+
+# Runtime state, logs, saved plans, dry-run gate, status files.
+state/
+
+# Terraform state can contain IPs/OCIDs and must never be versioned.
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+.terraform/
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# ---- Credentials and keys: NEVER commit -------------------------------------
+.oci/
+oci_config
+config.oci
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*
+oci_free_server
+oci_free_server.pub
+*_rsa
+*_ed25519
+.env
+.env.*
+*.secret
+secrets/
+!terraform/tests/fixtures/test_key.pub
+
+# ---- Logs and OS/editor noise ----------------------------------------------
+*.log
+logs/
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

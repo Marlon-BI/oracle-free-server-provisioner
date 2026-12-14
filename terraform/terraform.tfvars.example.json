@@ -1,0 +1,15 @@
+{
+  "_comment": "Example only. setup.ps1 writes the real file as terraform/terraform.tfvars.json (gitignored). Never commit the real file.",
+  "oci_config_profile": "DEFAULT",
+  "region": "sa-saopaulo-1",
+  "tenancy_ocid": "ocid1.tenancy.oc1..EXAMPLE_REPLACE_ME",
+  "compartment_ocid": "",
+  "availability_domains": ["XXXX:SA-SAOPAULO-1-AD-1"],
+  "availability_domain": "XXXX:SA-SAOPAULO-1-AD-1",
+  "image_ocid": "ocid1.image.oc1.sa-saopaulo-1.EXAMPLE_REPLACE_ME",
+  "instance_ocpus": 2,
+  "instance_memory_in_gbs": 12,
+  "instance_display_name": "free-arm-server",
+  "ssh_public_key_path": "C:/Users/YOUR_USER/.ssh/oci_free_server.pub",
+  "admin_ssh_cidr": "203.0.113.10/32"
+}
